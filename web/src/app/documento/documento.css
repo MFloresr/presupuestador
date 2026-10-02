@@ -1,0 +1,21 @@
+.papel { background: var(--papel); border: 2px solid var(--tinta); border-radius: 14px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: 1.2rem; box-shadow: 8px 8px 0 var(--sombra); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding-bottom: 0.9rem; border-bottom: 2px dashed var(--linea); }
+.numero { margin: 0; font: 700 1.05rem var(--fuente-titulos); }
+.numero span { font: 500 0.95rem var(--fuente-numeros); color: var(--tenue); margin-left: 0.4rem; }
+.fechas { margin: 0; font-size: 0.9rem; color: var(--tenue); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); font-weight: 400; }
+thead th { font-size: 0.8rem; font-weight: 600; color: var(--tenue); border-bottom: 2px solid var(--tinta); }
+tbody th { font-weight: 500; padding-right: 1rem; }
+.cant { display: block; font: 400 0.85rem var(--fuente-numeros); color: var(--tenue); }
+.num { text-align: right; white-space: nowrap; font-family: var(--fuente-numeros); }
+tfoot th { color: var(--tenue); }
+.total th, .total td { border-bottom: 0; padding-top: 0.9rem; font-size: 1.15rem; color: var(--tinta); font-weight: 700; }
+.total td mark { background: var(--marcador); color: var(--sobre-marcador); padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 1.4rem; font-weight: 600; }
+.mantenimiento { margin: 0; padding: 0.75rem 1rem; border: 2px dashed var(--linea); border-radius: 10px; font-size: 0.95rem; }
+.mantenimiento span { color: var(--tenue); }
+details { font-size: 0.92rem; color: var(--tenue); }
+summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; color: var(--tinta); }
+details ul { margin: 0.25rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.papel[aria-busy='true'] table { opacity: 0.6; transition: opacity 0.15s; }

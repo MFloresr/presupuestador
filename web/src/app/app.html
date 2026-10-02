@@ -1,0 +1,132 @@
+<a class="saltar" href="#calculadora">Saltar a la calculadora</a>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <span class="marca"><i aria-hidden="true"></i>Presupuestador</span>
+    <a class="enlace" href="https://mfloresr-portfolio.vercel.app" rel="noopener">Hecho por Mario Flores</a>
+  </div>
+</header>
+
+<main id="calculadora" class="contenedor">
+  <section class="intro">
+    <h1>¿Cuánto cuesta tu web?</h1>
+    <p>Elige lo que necesitas y mira el precio al momento. Sin registrarte y sin compromiso: es un cálculo orientativo.</p>
+  </section>
+
+  @if (catalogo.error()) {
+    <div class="aviso" role="alert">
+      <p>No se ha podido cargar el catálogo de precios. Comprueba tu conexión.</p>
+      <button type="button" (click)="catalogo.reload()">Reintentar</button>
+    </div>
+  } @else if (!catalogo.hasValue()) {
+    <p class="cargando" role="status">Cargando precios…</p>
+  } @else {
+    <div class="cuerpo">
+      <form class="pasos" (submit)="$event.preventDefault()" aria-label="Opciones del presupuesto">
+        <fieldset>
+          <legend><span class="n">1</span>Tipo de web</legend>
+          <div class="packs">
+            @for (p of packs(); track p.clave) {
+              <label class="pack" [class.elegido]="pack() === p.clave">
+                <input type="radio" name="pack" [value]="p.clave" [checked]="pack() === p.clave" (change)="pack.set(p.clave)" />
+                <span class="cabecera-pack">
+                  <strong>{{ p.nombre }}</strong>
+                  <span class="precio">{{ p.precio | eur: 'euros' : true }}</span>
+                </span>
+                <span class="desc">{{ p.descripcion }}</span>
+                <ul>
+                  @for (i of p.incluye; track $index) {
+                    <li>{{ i }}</li>
+                  }
+                </ul>
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">2</span>Páginas</legend>
+          <p class="nota">Tu pack incluye <strong>{{ incluidas() }} páginas</strong>. Añade las que necesites además de esas.</p>
+          <app-cantidad
+            [etiqueta]="catalogo.value()!.pagina_extra.simple.nombre"
+            [ayuda]="catalogo.value()!.pagina_extra.simple.descripcion ?? ''"
+            [precio]="catalogo.value()!.pagina_extra.simple.precio"
+            [maximo]="catalogo.value()!.limites.paginas_simples"
+            [(valor)]="paginasSimples"
+          />
+          <app-cantidad
+            [etiqueta]="catalogo.value()!.pagina_extra.dinamica.nombre"
+            [ayuda]="catalogo.value()!.pagina_extra.dinamica.descripcion ?? ''"
+            [precio]="catalogo.value()!.pagina_extra.dinamica.precio"
+            [maximo]="catalogo.value()!.limites.paginas_dinamicas"
+            [(valor)]="paginasDinamicas"
+          />
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">3</span>Idiomas y extras</legend>
+          <app-cantidad
+            [etiqueta]="catalogo.value()!.idioma_adicional.nombre"
+            ayuda="Cada idioma además del incluido en el pack."
+            [precio]="catalogo.value()!.idioma_adicional.precio"
+            [maximo]="catalogo.value()!.idioma_adicional.maximo"
+            [(valor)]="idiomas"
+          />
+          @for (e of listaExtras(); track e.clave) {
+            <label class="extra">
+              <input type="checkbox" [checked]="estaMarcado(e.clave)" (change)="alternarExtra(e.clave, $any($event.target).checked)" />
+              <span class="texto">
+                <strong>{{ e.nombre }}</strong>
+                <span>{{ e.descripcion }}</span>
+              </span>
+              <span class="precio">{{ e.precio | eur: 'euros' : true }}</span>
+            </label>
+          }
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">4</span>Mantenimiento</legend>
+          <p class="nota">Cuota mensual aparte, sin permanencia. Alojamiento y dominio, al coste.</p>
+          <div class="mant">
+            @for (m of listaMantenimiento(); track m.clave) {
+              <label class="opcion" [class.elegido]="mantenimiento() === m.clave">
+                <input type="radio" name="mantenimiento" [value]="m.clave" [checked]="mantenimiento() === m.clave" (change)="mantenimiento.set(m.clave)" />
+                <strong>{{ m.nombre }}</strong>
+                <span class="precio">{{ m.mensual === 0 ? '0 €' : (m.mensual | eur: 'euros' : true) + '/mes' }}</span>
+                @if (m.incluye.length) {
+                  <span class="desc">{{ m.incluye.join(' · ') }}</span>
+                }
+              </label>
+            }
+          </div>
+        </fieldset>
+      </form>
+
+      <aside id="resumen" class="resumen" aria-label="Tu presupuesto" aria-live="polite">
+        @if (errorCalculo(); as mensaje) {
+          <p class="aviso" role="alert">{{ mensaje }}</p>
+        }
+        @if (ultimo(); as p) {
+          <app-documento [presupuesto]="p" [incluidas]="incluidas()" [simples]="paginasSimples()" [dinamicas]="paginasDinamicas()" [actualizando]="presupuesto.isLoading()" />
+        } @else if (!errorCalculo()) {
+          <p class="cargando" role="status">Calculando…</p>
+        }
+        <p class="legal">Precio orientativo: el presupuesto final se confirma tras hablar de tu proyecto. IVA no incluido salvo donde se indica.</p>
+      </aside>
+    </div>
+    @if (ultimo(); as p) {
+      <div class="barra-total">
+        <span class="etq">Total con IVA</span>
+        <strong>{{ p.total_centimos | eur: 'centimos' }}</strong>
+        <a href="#resumen">Ver desglose</a>
+      </div>
+    }
+  }
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Un proyecto de Mario Flores, desarrollador Full-Stack en Barcelona. Hecho con Laravel y Angular.</p>
+    <p><a class="enlace-pie" href="https://mfloresr-portfolio.vercel.app" rel="noopener">Ver el portfolio de Mario Flores</a></p>
+  </div>
+</footer>

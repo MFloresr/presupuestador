@@ -1,0 +1,49 @@
+/* Tipografías servidas desde la propia web (sin peticiones a Google) */
+@import '@fontsource-variable/familjen-grotesk';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/*
+ * Identidad: papel de presupuesto y rotulador amarillo. Tinta casi negra, fondo gris acero y un
+ * único acento (el marcador) que se usa para lo importante: el total y lo elegido.
+ */
+:root {
+  --fondo: #edf0f2;
+  --papel: #ffffff;
+  --tinta: #101820;
+  --tenue: #4b5866;
+  --linea: #c7cfd6;
+  --marcador: #ffc52e;
+  --sobre-marcador: #101820;
+  --sombra: rgba(16, 24, 32, 0.12);
+  --error: #b3261e;
+  --fuente-titulos: 'Familjen Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --fuente-texto: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --fuente-numeros: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0e1318;
+    --papel: #171e26;
+    --tinta: #eef1f4;
+    --tenue: #a4b0bc;
+    --linea: #2d3946;
+    --marcador: #ffc52e;
+    --sobre-marcador: #101820;
+    --sombra: rgba(255, 197, 46, 0.18);
+    --error: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 1.0625rem/1.55 var(--fuente-texto); -webkit-font-smoothing: antialiased; }
+app-root { display: block; min-height: 100dvh; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

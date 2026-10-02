@@ -1,0 +1,16 @@
+figure { margin: 0; display: grid; gap: 0.75rem; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 8px; }
+/* Ficha de página: un folio con la esquina doblada */
+.ficha { aspect-ratio: 3 / 4; border: 2px solid var(--tinta); border-radius: 3px; position: relative; background: var(--papel); animation: entra 0.28s ease-out both; animation-delay: calc(min(var(--n), 12) * 18ms); }
+.ficha::after { content: ''; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--fondo); border-left: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); border-bottom-left-radius: 3px; }
+.ficha.simple { background: var(--tinta); }
+.ficha.simple::after { background: var(--papel); }
+.ficha.dinamica { background: var(--marcador); }
+figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; font-size: 0.95rem; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; padding: 0; margin: 0; color: var(--tenue); font-size: 0.85rem; }
+.leyenda li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.muestra { width: 12px; height: 16px; border: 2px solid var(--tinta); border-radius: 2px; display: inline-block; background: var(--papel); }
+.muestra.simple { background: var(--tinta); }
+.muestra.dinamica { background: var(--marcador); }
+@keyframes entra { from { opacity: 0; transform: translateY(6px) scale(0.9); } }
+@media (prefers-reduced-motion: reduce) { .ficha { animation: none; } }

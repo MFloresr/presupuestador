@@ -1,0 +1,16 @@
+<div class="fila" role="group" [attr.aria-label]="etiqueta()">
+  <div class="texto">
+    <span class="nombre">{{ etiqueta() }}</span>
+    @if (ayuda()) {
+      <span class="ayuda">{{ ayuda() }}</span>
+    }
+    @if (precio() !== null) {
+      <span class="precio">{{ precio() | eur: 'euros' : true }} cada una</span>
+    }
+  </div>
+  <div class="control">
+    <button type="button" (click)="cambiar(-1)" [disabled]="!puedeBajar()" [attr.aria-label]="'Quitar una: ' + etiqueta()">−</button>
+    <output [attr.aria-label]="etiqueta()" aria-live="polite">{{ valor() }}</output>
+    <button type="button" (click)="cambiar(1)" [disabled]="!puedeSubir()" [attr.aria-label]="'Añadir una: ' + etiqueta()">+</button>
+  </div>
+</div>

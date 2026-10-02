@@ -1,0 +1,10 @@
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--linea); }
+.texto { display: grid; gap: 0.15rem; min-width: 0; }
+.nombre { font-weight: 600; }
+.ayuda { color: var(--tenue); font-size: 0.9rem; }
+.precio { font-family: var(--fuente-numeros); font-size: 0.85rem; color: var(--tenue); }
+.control { display: inline-flex; align-items: center; border: 2px solid var(--tinta); border-radius: 12px; overflow: hidden; flex: none; background: var(--papel); }
+button { width: 3rem; min-height: 2.75rem; border: 0; background: transparent; color: var(--tinta); font: 600 1.4rem/1 var(--fuente-texto); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--marcador); color: var(--sobre-marcador); }
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+output { min-width: 2.6rem; text-align: center; font: 500 1.15rem var(--fuente-numeros); }

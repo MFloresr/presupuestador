@@ -1,0 +1,19 @@
+<figure>
+  <div class="rejilla" role="img" [attr.aria-label]="resumen()">
+    @for (tipo of fichas(); track $index) {
+      <span class="ficha" [class]="tipo" [style.--n]="$index" aria-hidden="true"></span>
+    }
+  </div>
+  <figcaption>
+    <span><strong>{{ total() }}</strong> {{ total() === 1 ? 'página' : 'páginas' }}</span>
+    <ul class="leyenda">
+      <li><i class="muestra incluida"></i>Incluidas</li>
+      @if (simples()) {
+        <li><i class="muestra simple"></i>Adicionales</li>
+      }
+      @if (dinamicas()) {
+        <li><i class="muestra dinamica"></i>Con datos</li>
+      }
+    </ul>
+  </figcaption>
+</figure>

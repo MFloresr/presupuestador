@@ -1,0 +1,53 @@
+<article class="papel" [attr.aria-busy]="actualizando()">
+  <header>
+    <p class="numero">Presupuesto <span>{{ presupuesto().numero }}</span></p>
+    <p class="fechas">
+      <time [attr.datetime]="presupuesto().fecha">{{ presupuesto().fecha | date: 'd MMM y' : '' : 'es' }}</time>
+      · válido hasta <time [attr.datetime]="presupuesto().valido_hasta">{{ presupuesto().valido_hasta | date: 'd MMM y' : '' : 'es' }}</time>
+    </p>
+  </header>
+
+  <app-mapa-paginas [incluidas]="incluidas()" [simples]="simples()" [dinamicas]="dinamicas()" />
+
+  <table>
+    <caption class="solo-lectores">Desglose del presupuesto</caption>
+    <thead>
+      <tr><th scope="col">Concepto</th><th scope="col" class="num">Importe</th></tr>
+    </thead>
+    <tbody>
+      @for (linea of presupuesto().lineas; track $index) {
+        <tr>
+          <th scope="row">
+            {{ linea.concepto }}
+            @if (linea.cantidad > 1) {
+              <span class="cant">{{ linea.cantidad }} × {{ linea.precio_centimos | eur: 'centimos' : true }}</span>
+            }
+          </th>
+          <td class="num">{{ linea.importe_centimos | eur: 'centimos' }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Subtotal</th><td class="num">{{ presupuesto().subtotal_centimos | eur: 'centimos' }}</td></tr>
+      <tr><th scope="row">IVA ({{ presupuesto().iva_porcentaje }} %)</th><td class="num">{{ presupuesto().iva_centimos | eur: 'centimos' }}</td></tr>
+      <tr class="total"><th scope="row">Total</th><td class="num"><mark>{{ presupuesto().total_centimos | eur: 'centimos' }}</mark></td></tr>
+    </tfoot>
+  </table>
+
+  @if (presupuesto().mantenimiento.mensual_centimos > 0) {
+    <p class="mantenimiento">
+      Mantenimiento opcional:
+      <strong>{{ presupuesto().mantenimiento.mensual_centimos | eur: 'centimos' }}/mes</strong> + IVA
+      <span>({{ presupuesto().mantenimiento.nombre }})</span>
+    </p>
+  }
+
+  <details>
+    <summary>Condiciones</summary>
+    <ul>
+      @for (c of presupuesto().condiciones; track $index) {
+        <li>{{ c }}</li>
+      }
+    </ul>
+  </details>
+</article>
