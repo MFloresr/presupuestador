@@ -7,16 +7,14 @@
     </p>
   </header>
 
-  <app-mapa-paginas [incluidas]="incluidas()" [simples]="simples()" [dinamicas]="dinamicas()" />
-
   <table>
     <caption class="solo-lectores">Desglose del presupuesto</caption>
     <thead>
       <tr><th scope="col">Concepto</th><th scope="col" class="num">Importe</th></tr>
     </thead>
     <tbody>
-      @for (linea of presupuesto().lineas; track $index) {
-        <tr>
+      @for (linea of presupuesto().lineas; track linea.concepto) {
+        <tr animate.enter="entra" animate.leave="sale">
           <th scope="row">
             {{ linea.concepto }}
             @if (linea.cantidad > 1) {

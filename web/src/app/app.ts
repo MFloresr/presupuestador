@@ -1,20 +1,26 @@
-import { HttpErrorResponse } from '@angular/common/http';
-import { httpResource } from '@angular/common/http';
-import { Component, computed, effect, signal } from '@angular/core';
+import { HttpErrorResponse, httpResource } from '@angular/common/http';
+import { afterNextRender, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime } from 'rxjs';
+import { Boceto } from './boceto/boceto';
 import { Cantidad } from './cantidad/cantidad';
 import { Documento } from './documento/documento';
+import { Inclinar } from './efectos/inclinar';
+import { NumeroAnimado } from './efectos/numero-animado';
+import { Revelar } from './efectos/revelar';
 import { EurPipe } from './eur.pipe';
-import { Catalogo, Presupuesto, Seleccion } from './modelos';
+import { Explorador } from './explorador/explorador';
+import { Catalogo, Plantilla, Presupuesto, Seleccion } from './modelos';
+
+type Tema = 'cobalto' | 'carbon' | 'papel';
 
 /**
  * Calculadora de presupuestos de páginas web. La persona elige y la API (Laravel) calcula:
- * el precio siempre lo decide el servidor, aquí solo se muestra.
+ * el precio siempre lo decide el servidor, aquí solo se muestra (y se anima).
  */
 @Component({
   selector: 'app-root',
-  imports: [Cantidad, Documento, EurPipe],
+  imports: [Boceto, Cantidad, Documento, Explorador, EurPipe, Inclinar, NumeroAnimado, Revelar],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -53,7 +59,7 @@ export class App {
   protected readonly listaMantenimiento = computed(() =>
     Object.entries(this.catalogo.value()?.mantenimiento ?? {}).map(([clave, m]) => ({ clave, ...m })),
   );
-  protected readonly incluidas = computed(() => this.catalogo.value()?.packs[this.pack()]?.paginas_incluidas ?? 0);
+  protected readonly packElegido = computed(() => this.catalogo.value()?.packs[this.pack()]);
 
   protected readonly errorCalculo = computed(() => {
     const e = this.presupuesto.error();
@@ -65,11 +71,65 @@ export class App {
     return 'No se ha podido calcular el presupuesto. Comprueba tu conexión e inténtalo de nuevo.';
   });
 
+  // Tema de color (se recuerda en este navegador)
+  protected readonly temas: { clave: Tema; nombre: string; color: string }[] = [
+    { clave: 'cobalto', nombre: 'Cobalto', color: '#c6ff3d' },
+    { clave: 'carbon', nombre: 'Carbón', color: '#ff7a1a' },
+    { clave: 'papel', nombre: 'Papel', color: '#ffc52e' },
+  ];
+  protected readonly tema = signal<Tema>(this.temaInicial());
+
+  // Maqueta animada de la portada: va pasando por distintos tipos de página
+  private readonly secuencia: Plantilla[] = ['inicio', 'servicios', 'casos', 'contacto', 'panel'];
+  protected readonly maqueta = signal<Plantilla>('inicio');
+
+  /** El total flotante aparece al pasar la portada, para no tapar el principio de la página. */
+  protected readonly verTotal = signal(false);
+
   constructor() {
     effect(() => {
       const p = this.presupuesto.value();
       if (p) this.ultimo.set(p);
     });
+    effect(() => {
+      const t = this.tema();
+      document.documentElement.dataset['tema'] = t;
+      try {
+        localStorage.setItem('tema', t);
+      } catch {
+        // Sin almacenamiento el tema dura solo esta visita
+      }
+    });
+
+    const destruir = inject(DestroyRef);
+    afterNextRender(() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const alDesplazar = () => this.verTotal.set(scrollY > innerHeight * 0.55);
+      alDesplazar();
+      addEventListener('scroll', alDesplazar, { passive: true });
+      let i = 0;
+      const id = setInterval(() => this.maqueta.set(this.secuencia[++i % this.secuencia.length]), 3200);
+      const mover = (e: PointerEvent) => {
+        document.documentElement.style.setProperty('--mx', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--my', `${e.clientY}px`);
+      };
+      addEventListener('pointermove', mover, { passive: true });
+      destruir.onDestroy(() => {
+        clearInterval(id);
+        removeEventListener('pointermove', mover);
+        removeEventListener('scroll', alDesplazar);
+      });
+    });
+  }
+
+  private temaInicial(): Tema {
+    try {
+      const guardado = localStorage.getItem('tema');
+      if (guardado === 'cobalto' || guardado === 'carbon' || guardado === 'papel') return guardado;
+    } catch {
+      // Sin almacenamiento: se usa el del sistema
+    }
+    return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: light)').matches ? 'papel' : 'cobalto';
   }
 
   protected alternarExtra(clave: string, marcado: boolean): void {
@@ -78,5 +138,9 @@ export class App {
 
   protected estaMarcado(clave: string): boolean {
     return this.extras().includes(clave);
+  }
+
+  protected ayudaPagina(c: { descripcion?: string; ejemplos?: string[] }): string {
+    return [c.descripcion, c.ejemplos?.length ? `Por ejemplo: ${c.ejemplos.join(', ')}.` : ''].filter(Boolean).join(' ');
   }
 }

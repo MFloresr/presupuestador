@@ -1,16 +1,40 @@
-<a class="saltar" href="#calculadora">Saltar a la calculadora</a>
+<a class="saltar" href="#packs">Saltar a la calculadora</a>
+<div class="fondo" aria-hidden="true"></div>
 
 <header class="cabecera">
   <div class="contenedor barra">
     <span class="marca"><i aria-hidden="true"></i>Presupuestador</span>
-    <a class="enlace" href="https://mfloresr-portfolio.vercel.app" rel="noopener">Hecho por Mario Flores</a>
+    <div class="herramientas">
+      <div class="temas" role="radiogroup" aria-label="Paleta de colores">
+        @for (t of temas; track t.clave) {
+          <button type="button" role="radio" class="tema" [class.activo]="tema() === t.clave" [attr.aria-checked]="tema() === t.clave" [attr.aria-label]="'Paleta ' + t.nombre" [title]="t.nombre" [style.--c]="t.color" (click)="tema.set(t.clave)"></button>
+        }
+      </div>
+      <a class="enlace" href="https://mfloresr-portfolio.vercel.app" rel="noopener">Mario Flores</a>
+    </div>
   </div>
 </header>
 
-<main id="calculadora" class="contenedor">
-  <section class="intro">
-    <h1>¿Cuánto cuesta tu web?</h1>
-    <p>Elige lo que necesitas y mira el precio al momento. Sin registrarte y sin compromiso: es un cálculo orientativo.</p>
+<main class="contenedor" id="principal">
+  <section class="portada">
+    <div class="portada-texto">
+      <p class="etiqueta" revelar>Calculadora de webs</p>
+      <h1>
+        <span class="pal">Mira</span> <span class="pal">cómo</span> <span class="pal">se</span> <span class="pal">construye</span>
+        <span class="pal destaca">tu web</span><span class="pal">.</span>
+      </h1>
+      <p class="sub" revelar="200">Elige un pack y ve, página a página, qué vamos a hacer. El precio se calcula al momento, sin registrarte y sin compromiso.</p>
+      <a class="boton" href="#packs" revelar="320">Calcular mi presupuesto <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="portada-maqueta" revelar="150" aria-hidden="true">
+      <div class="ventana-hero">
+        <div class="barra-hero"><i></i><i></i><i></i><span>tuweb.es</span></div>
+        <app-boceto [plantilla]="maqueta()" />
+      </div>
+      <span class="flota f1">650 €</span>
+      <span class="flota f2">+ 90 € / página</span>
+      <span class="flota f3">Sin sorpresas</span>
+    </div>
   </section>
 
   @if (catalogo.error()) {
@@ -21,60 +45,93 @@
   } @else if (!catalogo.hasValue()) {
     <p class="cargando" role="status">Cargando precios…</p>
   } @else {
-    <div class="cuerpo">
-      <form class="pasos" (submit)="$event.preventDefault()" aria-label="Opciones del presupuesto">
-        <fieldset>
-          <legend><span class="n">1</span>Tipo de web</legend>
-          <div class="packs">
-            @for (p of packs(); track p.clave) {
-              <label class="pack" [class.elegido]="pack() === p.clave">
-                <input type="radio" name="pack" [value]="p.clave" [checked]="pack() === p.clave" (change)="pack.set(p.clave)" />
-                <span class="cabecera-pack">
-                  <strong>{{ p.nombre }}</strong>
-                  <span class="precio">{{ p.precio | eur: 'euros' : true }}</span>
-                </span>
-                <span class="desc">{{ p.descripcion }}</span>
-                <ul>
-                  @for (i of p.incluye; track $index) {
-                    <li>{{ i }}</li>
-                  }
-                </ul>
-              </label>
-            }
-          </div>
-        </fieldset>
+    <section id="packs" class="seccion" aria-labelledby="t-packs">
+      <header class="titulo-seccion" revelar>
+        <p class="etiqueta">Paso 1</p>
+        <h2 id="t-packs">Elige tu pack</h2>
+        <p class="sub">Cada uno incluye un número de páginas ya pensadas. Pasa el ratón por encima.</p>
+      </header>
+      <form class="packs" role="radiogroup" aria-label="Tipo de web" (submit)="$event.preventDefault()">
+        @for (p of packs(); track p.clave; let i = $index) {
+          <label class="pack" inclinar [revelar]="i * 110" [class.elegido]="pack() === p.clave">
+            <input type="radio" name="pack" [value]="p.clave" [checked]="pack() === p.clave" (change)="pack.set(p.clave)" />
+            <span class="brillo" aria-hidden="true"></span>
+            <span class="pack-cab">
+              <strong>{{ p.nombre }}</strong>
+              @if (pack() === p.clave) {
+                <span class="insignia" animate.enter="entra">Elegido</span>
+              }
+            </span>
+            <span class="pack-precio">{{ p.precio | eur: 'euros' : true }}<small> + IVA</small></span>
+            <span class="pack-paginas"><b>{{ p.paginas_incluidas }}</b> páginas</span>
+            <span class="pack-ideal">{{ p.ideal_para }}</span>
+            <span class="mini-paginas" aria-hidden="true">
+              @for (x of p.paginas; track x.clave; let j = $index) {
+                <i [style.--j]="j" [class.dina]="x.tipo === 'dinamica'"></i>
+              }
+              @for (f of p.funciones; track f.clave) {
+                <i class="func"></i>
+              }
+            </span>
+            <ul class="pack-lista">
+              @for (x of p.incluye; track x) {
+                <li>{{ x }}</li>
+              }
+            </ul>
+          </label>
+        }
+      </form>
+    </section>
 
-        <fieldset>
-          <legend><span class="n">2</span>Páginas</legend>
-          <p class="nota">Tu pack incluye <strong>{{ incluidas() }} páginas</strong>. Añade las que necesites además de esas.</p>
+    <section id="paginas" class="seccion" aria-labelledby="t-paginas">
+      <header class="titulo-seccion" revelar>
+        <p class="etiqueta">Paso 2</p>
+        <h2 id="t-paginas">Así será tu web</h2>
+        <p class="sub">Estas son las páginas que hacemos en <strong>{{ packElegido()?.nombre }}</strong>. Elige una para ver qué lleva.</p>
+      </header>
+      <div revelar="80">
+        <app-explorador [catalogo]="catalogo.value()!" [pack]="pack()" [simples]="paginasSimples()" [dinamicas]="paginasDinamicas()" />
+      </div>
+    </section>
+
+    <section id="ajustes" class="seccion" aria-labelledby="t-ajustes">
+      <header class="titulo-seccion" revelar>
+        <p class="etiqueta">Paso 3</p>
+        <h2 id="t-ajustes">Ajústala a tu medida</h2>
+        <p class="sub">Añade páginas, idiomas o extras y mira cómo crece tu web ahí arriba.</p>
+      </header>
+      <div class="ajustes">
+        <div class="bloque" revelar>
+          <h3>Más páginas</h3>
           <app-cantidad
             [etiqueta]="catalogo.value()!.pagina_extra.simple.nombre"
-            [ayuda]="catalogo.value()!.pagina_extra.simple.descripcion ?? ''"
+            [ayuda]="ayudaPagina(catalogo.value()!.pagina_extra.simple)"
             [precio]="catalogo.value()!.pagina_extra.simple.precio"
             [maximo]="catalogo.value()!.limites.paginas_simples"
             [(valor)]="paginasSimples"
           />
           <app-cantidad
             [etiqueta]="catalogo.value()!.pagina_extra.dinamica.nombre"
-            [ayuda]="catalogo.value()!.pagina_extra.dinamica.descripcion ?? ''"
+            [ayuda]="ayudaPagina(catalogo.value()!.pagina_extra.dinamica)"
             [precio]="catalogo.value()!.pagina_extra.dinamica.precio"
             [maximo]="catalogo.value()!.limites.paginas_dinamicas"
             [(valor)]="paginasDinamicas"
           />
-        </fieldset>
+        </div>
 
-        <fieldset>
-          <legend><span class="n">3</span>Idiomas y extras</legend>
+        <div class="bloque" revelar="100">
+          <h3>Idiomas y extras</h3>
           <app-cantidad
             [etiqueta]="catalogo.value()!.idioma_adicional.nombre"
-            ayuda="Cada idioma además del incluido en el pack."
+            [ayuda]="catalogo.value()!.idioma_adicional.descripcion ?? ''"
             [precio]="catalogo.value()!.idioma_adicional.precio"
             [maximo]="catalogo.value()!.idioma_adicional.maximo"
             [(valor)]="idiomas"
           />
           @for (e of listaExtras(); track e.clave) {
-            <label class="extra">
+            <label class="extra" [class.marcado]="estaMarcado(e.clave)">
               <input type="checkbox" [checked]="estaMarcado(e.clave)" (change)="alternarExtra(e.clave, $any($event.target).checked)" />
+              <span class="check" aria-hidden="true"></span>
               <span class="texto">
                 <strong>{{ e.nombre }}</strong>
                 <span>{{ e.descripcion }}</span>
@@ -82,12 +139,11 @@
               <span class="precio">{{ e.precio | eur: 'euros' : true }}</span>
             </label>
           }
-        </fieldset>
+        </div>
 
-        <fieldset>
-          <legend><span class="n">4</span>Mantenimiento</legend>
-          <p class="nota">Cuota mensual aparte, sin permanencia. Alojamiento y dominio, al coste.</p>
-          <div class="mant">
+        <div class="bloque ancho" revelar="160">
+          <h3>Mantenimiento <small>cuota mensual aparte, sin permanencia</small></h3>
+          <div class="mant" role="radiogroup" aria-label="Mantenimiento">
             @for (m of listaMantenimiento(); track m.clave) {
               <label class="opcion" [class.elegido]="mantenimiento() === m.clave">
                 <input type="radio" name="mantenimiento" [value]="m.clave" [checked]="mantenimiento() === m.clave" (change)="mantenimiento.set(m.clave)" />
@@ -99,27 +155,36 @@
               </label>
             }
           </div>
-        </fieldset>
-      </form>
+        </div>
+      </div>
+    </section>
 
-      <aside id="resumen" class="resumen" aria-label="Tu presupuesto" aria-live="polite">
+    <section id="presupuesto" class="seccion" aria-labelledby="t-presupuesto">
+      <header class="titulo-seccion" revelar>
+        <p class="etiqueta">Paso 4</p>
+        <h2 id="t-presupuesto">Tu presupuesto</h2>
+        <p class="sub">Desglose claro, con IVA. Es orientativo: el definitivo se confirma tras hablar de tu proyecto.</p>
+      </header>
+      <div class="resumen" aria-live="polite" revelar="80">
         @if (errorCalculo(); as mensaje) {
           <p class="aviso" role="alert">{{ mensaje }}</p>
         }
         @if (ultimo(); as p) {
-          <app-documento [presupuesto]="p" [incluidas]="incluidas()" [simples]="paginasSimples()" [dinamicas]="paginasDinamicas()" [actualizando]="presupuesto.isLoading()" />
+          <app-documento [presupuesto]="p" [actualizando]="presupuesto.isLoading()" />
         } @else if (!errorCalculo()) {
           <p class="cargando" role="status">Calculando…</p>
         }
-        <p class="legal">Precio orientativo: el presupuesto final se confirma tras hablar de tu proyecto. IVA no incluido salvo donde se indica.</p>
-      </aside>
-    </div>
-    @if (ultimo(); as p) {
-      <div class="barra-total">
-        <span class="etq">Total con IVA</span>
-        <strong>{{ p.total_centimos | eur: 'centimos' }}</strong>
-        <a href="#resumen">Ver desglose</a>
       </div>
+    </section>
+
+    @if (ultimo(); as p) {
+      @if (verTotal()) {
+      <a class="total-flotante" href="#presupuesto" aria-label="Ver tu presupuesto" animate.enter="entra">
+        <span class="etq">Total con IVA</span>
+        <strong><app-numero-animado [centimos]="p.total_centimos" /></strong>
+        <span class="ver" aria-hidden="true">Ver ↓</span>
+      </a>
+      }
     }
   }
 </main>

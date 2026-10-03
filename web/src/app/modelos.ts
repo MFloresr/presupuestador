@@ -1,17 +1,36 @@
 /** Tipos que comparten la API (Laravel) y la calculadora. Los importes en euros son del catálogo; los del presupuesto, en céntimos. */
 
+/** Tipo de boceto que se dibuja para enseñar una página. */
+export type Plantilla = 'inicio' | 'sobre' | 'servicios' | 'detalle' | 'casos' | 'faq' | 'contacto' | 'blog' | 'panel' | 'admin' | 'legal';
+
+export interface PaginaPack {
+  clave: string;
+  nombre: string;
+  plantilla: Plantilla;
+  tipo: 'estatica' | 'dinamica';
+  resumen: string;
+  incluye: string[];
+}
+
 export interface Pack {
   nombre: string;
   precio: number;
   paginas_incluidas: number;
   descripcion: string;
+  ideal_para: string;
   incluye: string[];
+  /** Las páginas que se hacen (tantas como `paginas_incluidas`). */
+  paginas: PaginaPack[];
+  /** Lo que añade el pack y no cuenta como página (gestor, blog o panel). */
+  funciones: PaginaPack[];
 }
 
 export interface ConceptoPrecio {
   nombre: string;
   precio: number;
   descripcion?: string;
+  plantilla?: Plantilla;
+  ejemplos?: string[];
 }
 
 export interface Mantenimiento {
@@ -25,6 +44,7 @@ export interface Catalogo {
   iva: number;
   validez_dias: number;
   packs: Record<string, Pack>;
+  legales: { nombre: string; plantilla: Plantilla; resumen: string; incluye: string[] };
   pagina_extra: { simple: ConceptoPrecio; dinamica: ConceptoPrecio };
   idioma_adicional: ConceptoPrecio & { maximo: number };
   extras: Record<string, ConceptoPrecio>;

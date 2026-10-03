@@ -1,11 +1,11 @@
-.papel { background: var(--papel); border: 2px solid var(--tinta); border-radius: 14px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: 1.2rem; box-shadow: 8px 8px 0 var(--sombra); }
+.papel { background: var(--papel); border: 2px solid var(--linea); border-radius: 18px; padding: 1.5rem 1.5rem 1.3rem; display: grid; gap: 1.2rem; box-shadow: 0 20px 50px -24px var(--sombra); }
 header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding-bottom: 0.9rem; border-bottom: 2px dashed var(--linea); }
 .numero { margin: 0; font: 700 1.05rem var(--fuente-titulos); }
 .numero span { font: 500 0.95rem var(--fuente-numeros); color: var(--tenue); margin-left: 0.4rem; }
 .fechas { margin: 0; font-size: 0.9rem; color: var(--tenue); }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); font-weight: 400; }
-thead th { font-size: 0.8rem; font-weight: 600; color: var(--tenue); border-bottom: 2px solid var(--tinta); }
+thead th { font-size: 0.8rem; font-weight: 600; color: var(--tenue); border-bottom: 2px solid var(--linea); }
 tbody th { font-weight: 500; padding-right: 1rem; }
 .cant { display: block; font: 400 0.85rem var(--fuente-numeros); color: var(--tenue); }
 .num { text-align: right; white-space: nowrap; font-family: var(--fuente-numeros); }

@@ -1,0 +1,65 @@
+<div class="explorador">
+  <div class="cabecera-exp">
+    <p class="resumen-exp">
+      <strong>{{ totalPaginas() }} {{ totalPaginas() === 1 ? 'página' : 'páginas' }}</strong> a medida
+      <span class="aparte">· más textos legales{{ catalogo().packs[pack()]?.funciones?.length ? ' y las funciones del pack' : '' }}</span>
+    </p>
+    <button type="button" class="recorrido" [class.activo]="recorrido()" (click)="alternarRecorrido()" [attr.aria-pressed]="recorrido()">
+      <span class="icono" aria-hidden="true">{{ recorrido() ? '❚❚' : '▶' }}</span>
+      {{ recorrido() ? 'Parar recorrido' : 'Ver recorrido' }}
+    </button>
+  </div>
+
+  <div class="zona">
+    <div class="fichas" role="listbox" aria-label="Páginas de tu web" aria-orientation="horizontal">
+      @for (f of fichas(); track f.id; let i = $index) {
+        <button
+          type="button"
+          role="option"
+          class="ficha"
+          [id]="'ficha-' + f.id"
+          [class]="'ficha ' + f.etiqueta"
+          [class.elegida]="seleccionada()?.id === f.id"
+          [attr.aria-selected]="seleccionada()?.id === f.id"
+          [attr.tabindex]="seleccionada()?.id === f.id ? 0 : -1"
+          [style.--i]="i"
+          animate.enter="entra"
+          (click)="elegir(f.id)"
+          (keydown)="teclado($event, f.id)"
+        >
+          <app-boceto [plantilla]="f.plantilla" [animar]="false" />
+          <span class="nombre">{{ f.nombre }}</span>
+          <span class="chip">{{ etiquetaTexto(f.etiqueta) }}</span>
+        </button>
+      }
+      @if (ocultas() > 0) {
+        <span class="mas-paginas">+ {{ ocultas() }} más</span>
+      }
+    </div>
+
+    @if (seleccionada(); as s) {
+      <div class="detalle" aria-live="polite">
+        <div class="navegador">
+          <div class="barra-nav" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="url">tuweb.es/{{ s.etiqueta === 'legal' ? 'legal' : s.nombre.toLowerCase().replaceAll(' ', '-') }}</span>
+          </div>
+          <app-boceto [plantilla]="s.plantilla" [animar]="!reducir" />
+        </div>
+        <div class="texto">
+          <span class="chip grande" [class]="'chip grande ' + s.etiqueta">{{ etiquetaTexto(s.etiqueta) }}</span>
+          <h3>{{ s.nombre }}</h3>
+          <p class="resumen">{{ s.resumen }}</p>
+          <ul>
+            @for (x of s.incluye; track x; let j = $index) {
+              <li [style.--j]="j">{{ x }}</li>
+            }
+          </ul>
+          @if (s.ejemplos?.length) {
+            <p class="ejemplos">Por ejemplo: {{ s.ejemplos!.join(', ') }}.</p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

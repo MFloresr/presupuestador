@@ -7,43 +7,94 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 /*
- * Identidad: papel de presupuesto y rotulador amarillo. Tinta casi negra, fondo gris acero y un
- * único acento (el marcador) que se usa para lo importante: el total y lo elegido.
+ * Identidad: «plano de obra». Fondo oscuro con cuadrícula de plano, trazos de boceto y un acento
+ * vivo (lima) para el precio y lo importante. Hay tres paletas que se cambian en la cabecera:
+ * Cobalto (por defecto), Carbón y Papel (clara). Todo el color sale de estas variables.
  */
-:root {
-  --fondo: #edf0f2;
+:root,
+:root[data-tema='cobalto'] {
+  --fondo: #080b1a;
+  --fondo2: #0e1330;
+  --papel: #121a3d;
+  --linea: #2a3a6d;
+  --tinta: #eaf0ff;
+  --tenue: #a3b0dc;
+  --marcador: #c6ff3d;
+  --acento-texto: #c6ff3d;
+  --sobre-marcador: #0b1100;
+  --trazo: #8aa0ff;
+  --trazo2: #ff6db0;
+  --sombra: rgba(198, 255, 61, 0.16);
+  --rejilla: rgba(138, 160, 255, 0.09);
+  --error: #ff8f8f;
+  color-scheme: dark;
+}
+:root[data-tema='carbon'] {
+  --fondo: #130f0d;
+  --fondo2: #1c1613;
+  --papel: #241c18;
+  --linea: #4a3a30;
+  --tinta: #f7efe7;
+  --tenue: #c4b2a2;
+  --marcador: #ff7a1a;
+  --acento-texto: #ff9448;
+  --sobre-marcador: #1a0b00;
+  --trazo: #ffc48a;
+  --trazo2: #6fe3d0;
+  --sombra: rgba(255, 122, 26, 0.2);
+  --rejilla: rgba(255, 196, 138, 0.08);
+  --error: #ff9a8a;
+  color-scheme: dark;
+}
+:root[data-tema='papel'] {
+  --fondo: #eef1f5;
+  --fondo2: #e3e8ee;
   --papel: #ffffff;
+  --linea: #c3ccd6;
   --tinta: #101820;
   --tenue: #4b5866;
-  --linea: #c7cfd6;
   --marcador: #ffc52e;
+  --acento-texto: #8a5a00;
   --sobre-marcador: #101820;
+  --trazo: #2b3a55;
+  --trazo2: #d6336c;
   --sombra: rgba(16, 24, 32, 0.12);
+  --rejilla: rgba(43, 58, 85, 0.07);
   --error: #b3261e;
+  color-scheme: light;
+}
+:root {
   --fuente-titulos: 'Familjen Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
   --fuente-texto: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --fuente-numeros: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #0e1318;
-    --papel: #171e26;
-    --tinta: #eef1f4;
-    --tenue: #a4b0bc;
-    --linea: #2d3946;
-    --marcador: #ffc52e;
-    --sobre-marcador: #101820;
-    --sombra: rgba(255, 197, 46, 0.18);
-    --error: #ff8a80;
-    color-scheme: dark;
-  }
+  --rapido: 0.18s;
+  --suave: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 1.0625rem/1.55 var(--fuente-texto); -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.55 var(--fuente-texto);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
 app-root { display: block; min-height: 100dvh; }
-:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 4px; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+:focus-visible { outline: 3px solid var(--marcador); outline-offset: 3px; border-radius: 4px; }
+
+/* Aparición al llegar con el scroll: la clase .visto la pone la directiva «revelar» */
+.revelar { opacity: 0; transform: translateY(28px); transition: opacity var(--suave), transform var(--suave); transition-delay: calc(var(--retraso, 0) * 1ms); }
+.revelar.visto { opacity: 1; transform: none; }
+
+/* Entradas y salidas de elementos de una lista (Angular animate.enter / animate.leave) */
+.entra { animation: entra 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sale { animation: sale 0.25s ease-in both; }
+@keyframes entra { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes sale { to { opacity: 0; transform: translateX(-20px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .revelar { opacity: 1; transform: none; }
+}

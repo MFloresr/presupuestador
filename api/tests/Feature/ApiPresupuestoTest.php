@@ -13,6 +13,21 @@ class ApiPresupuestoTest extends TestCase
             ->assertJsonStructure(['iva', 'packs' => ['esencial', 'corporativa', 'panel'], 'pagina_extra', 'extras', 'mantenimiento', 'condiciones']);
     }
 
+    public function test_cada_pack_describe_exactamente_las_paginas_que_incluye(): void
+    {
+        foreach (config('presupuesto.packs') as $clave => $pack) {
+            $this->assertCount($pack['paginas_incluidas'], $pack['paginas'], "El pack {$clave} dice incluir {$pack['paginas_incluidas']} páginas");
+            $claves = array_column($pack['paginas'], 'clave');
+            $this->assertSame($claves, array_values(array_unique($claves)), "Páginas repetidas en {$clave}");
+            foreach ([...$pack['paginas'], ...$pack['funciones']] as $pagina) {
+                foreach (['clave', 'nombre', 'plantilla', 'tipo', 'resumen', 'incluye'] as $campo) {
+                    $this->assertArrayHasKey($campo, $pagina, "Falta {$campo} en {$clave}/".($pagina['clave'] ?? '?'));
+                }
+                $this->assertNotEmpty($pagina['incluye']);
+            }
+        }
+    }
+
     public function test_calcula_un_presupuesto_valido(): void
     {
         $pack = config('presupuesto.packs.esencial.precio');
