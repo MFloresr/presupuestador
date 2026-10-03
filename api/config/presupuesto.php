@@ -201,4 +201,18 @@ return [
         'Los plazos empiezan cuando el cliente entrega los textos e imágenes.',
         'Dominio y alojamiento aparte, al coste.',
     ],
+
+    // Envío del presupuesto por correo con Resend (https://resend.com). Sin RESEND_API_KEY el envío no está disponible.
+    'correo' => [
+        'api_key' => env('RESEND_API_KEY'),
+        'url' => env('RESEND_API_URL', 'https://api.resend.com/emails'),
+        // Quien recibe cada solicitud
+        'destino' => env('CONTACT_TO', 'mrsitofull@gmail.com'),
+        // Con el remitente de pruebas de Resend solo se puede enviar al correo de la cuenta.
+        'remitente' => env('CONTACT_FROM', 'Presupuestador <onboarding@resend.dev>'),
+        // Enviar también una copia al cliente: requiere un dominio verificado en Resend (CONTACT_FROM de ese dominio).
+        'copia_al_cliente' => (bool) env('PRESUPUESTO_AL_CLIENTE', false),
+        // Orígenes permitidos para este formulario (la web del frontend), separados por comas.
+        'origenes' => array_filter(array_map('trim', explode(',', (string) env('FRONTEND_URL', 'http://localhost:4200')))),
+    ],
 ];

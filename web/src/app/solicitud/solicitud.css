@@ -1,0 +1,26 @@
+.solicitud { display: grid; gap: 1.2rem; margin-top: 1.5rem; }
+h3 { margin: 0 0 0.25rem; font: 700 1.2rem var(--fuente-titulos); }
+p { margin: 0; }
+.descarga, .formulario, .hecho { display: grid; gap: 0.9rem; padding: 1.25rem; border: 2px solid var(--linea); border-radius: 18px; background: var(--fondo2); }
+.descarga { grid-template-columns: 1fr auto; align-items: center; }
+.descarga p, .ayuda { color: var(--tenue); font-size: 0.95rem; }
+@media (max-width: 40rem) { .descarga { grid-template-columns: 1fr; } }
+.boton { min-height: 2.75rem; padding: 0 1.4rem; border: 2px solid var(--marcador); border-radius: 999px; background: transparent; color: var(--tinta); font: 600 1rem var(--fuente-texto); cursor: pointer; transition: background var(--rapido), color var(--rapido), transform var(--rapido); }
+.boton:hover:not(:disabled) { background: var(--marcador); color: var(--sobre-marcador); transform: translateY(-2px); }
+.boton.principal { background: var(--marcador); color: var(--sobre-marcador); justify-self: start; }
+.boton:disabled { opacity: 0.6; cursor: progress; }
+.campo { display: grid; gap: 0.35rem; }
+label { font-weight: 600; font-size: 0.95rem; }
+.opcional { font-weight: 400; color: var(--tenue); }
+input:not([type='checkbox']), textarea { width: 100%; min-height: 2.75rem; padding: 0.55rem 0.8rem; border: 2px solid var(--linea); border-radius: 10px; background: var(--papel); color: var(--tinta); font: inherit; }
+textarea { resize: vertical; }
+input:focus-visible, textarea:focus-visible { border-color: var(--marcador); }
+[aria-invalid='true'] { border-color: var(--error); }
+.error, .aviso { color: var(--error); font-size: 0.9rem; }
+.aviso { padding: 0.6rem 0.9rem; border: 2px solid var(--error); border-radius: 10px; }
+.casilla { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 400; }
+.casilla input { flex: 0 0 auto; width: 1.4rem; height: 1.4rem; margin-top: 0.1rem; accent-color: var(--marcador); }
+.enlace { display: inline; padding: 0; border: 0; background: none; color: var(--acento-texto); font: inherit; text-decoration: underline; cursor: pointer; }
+.trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.hecho { border-color: var(--marcador); }
+.hecho p { color: var(--tenue); }

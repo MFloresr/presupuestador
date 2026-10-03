@@ -8,3 +8,6 @@ Route::middleware('throttle:60,1')->group(function () {
     Route::get('/catalogo', [PresupuestoController::class, 'catalogo']);
     Route::post('/presupuesto', [PresupuestoController::class, 'calcular']);
 });
+
+// El envío por correo tiene un límite mucho más estricto contra el spam
+Route::post('/presupuesto/enviar', [PresupuestoController::class, 'enviar'])->middleware('throttle:5,10');

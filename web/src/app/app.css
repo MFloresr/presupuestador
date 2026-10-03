@@ -125,6 +125,7 @@ h3 small { font: 400 0.9rem var(--fuente-texto); color: var(--tenue); margin-lef
 .pie { margin-top: 5rem; border-top: 1px solid var(--linea); padding: 1.5rem 0 6rem; font-size: 0.95rem; color: var(--tenue); }
 .pie p { margin: 0; }
 .pie a { color: var(--tinta); }
+.boton-enlace { padding: 0; border: 0; background: none; font: inherit; color: var(--tinta); text-decoration: underline; cursor: pointer; }
 .enlace-pie { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 @media (prefers-reduced-motion: reduce) {

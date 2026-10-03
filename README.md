@@ -28,6 +28,9 @@ Dos proyectos:
 
 Limitaciones del runtime de PHP en Vercel: sistema de archivos de solo lectura (salvo `/tmp`), sin procesos en segundo plano ni colas, arranque en frío y un límite de 250 MB. Por eso la API no usa base de datos, sesiones ni caché persistentes.
 
-## Siguientes fases
+## Envío por correo, PDF y privacidad
 
-PDF descargable, envío por correo (Resend) y política de privacidad.
+- El PDF se genera en el navegador (jsPDF, se carga solo al pedirlo).
+- `POST /api/presupuesto/enviar` recalcula el presupuesto en el servidor y avisa a Mario por Resend. Variables de la API: `RESEND_API_KEY` (sin ella responde 503 y la web lo explica), `CONTACT_TO`, `CONTACT_FROM`, `FRONTEND_URL` (origen permitido) y `PRESUPUESTO_AL_CLIENTE=true` para mandar también copia con PDF al cliente (requiere un dominio verificado en Resend). Con el remitente de pruebas `onboarding@resend.dev` solo se puede enviar al correo de la cuenta de Resend.
+- Anti-spam: casilla trampa, límite de 5 envíos cada 10 minutos y comprobación del origen.
+- La política de privacidad está en `web/src/app/privacidad/`.

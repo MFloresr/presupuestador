@@ -171,6 +171,7 @@
         }
         @if (ultimo(); as p) {
           <app-documento [presupuesto]="p" [actualizando]="presupuesto.isLoading()" />
+          <app-solicitud [presupuesto]="p" [seleccion]="seleccion()" (verPrivacidad)="privacidadAbierta.set(true)" />
         } @else if (!errorCalculo()) {
           <p class="cargando" role="status">Calculando…</p>
         }
@@ -192,6 +193,8 @@
 <footer class="pie">
   <div class="contenedor">
     <p>Un proyecto de Mario Flores, desarrollador Full-Stack en Barcelona. Hecho con Laravel y Angular.</p>
-    <p><a class="enlace-pie" href="https://mfloresr-portfolio.vercel.app" rel="noopener">Ver el portfolio de Mario Flores</a></p>
+    <p><a class="enlace-pie" href="https://mfloresr-portfolio.vercel.app" rel="noopener">Ver el portfolio de Mario Flores</a> · <button type="button" class="enlace-pie boton-enlace" (click)="privacidadAbierta.set(true)">Política de privacidad</button></p>
   </div>
 </footer>
+
+<app-privacidad [abierto]="privacidadAbierta()" (cerrar)="privacidadAbierta.set(false)" />

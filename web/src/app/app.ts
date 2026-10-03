@@ -10,6 +10,8 @@ import { NumeroAnimado } from './efectos/numero-animado';
 import { Revelar } from './efectos/revelar';
 import { EurPipe } from './eur.pipe';
 import { Explorador } from './explorador/explorador';
+import { Privacidad } from './privacidad/privacidad';
+import { Solicitud } from './solicitud/solicitud';
 import { Catalogo, Plantilla, Presupuesto, Seleccion } from './modelos';
 
 type Tema = 'cobalto' | 'carbon' | 'papel';
@@ -20,7 +22,7 @@ type Tema = 'cobalto' | 'carbon' | 'papel';
  */
 @Component({
   selector: 'app-root',
-  imports: [Boceto, Cantidad, Documento, Explorador, EurPipe, Inclinar, NumeroAnimado, Revelar],
+  imports: [Boceto, Cantidad, Documento, Explorador, EurPipe, Inclinar, NumeroAnimado, Privacidad, Revelar, Solicitud],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -85,6 +87,8 @@ export class App {
 
   /** El total flotante aparece al pasar la portada, para no tapar el principio de la página. */
   protected readonly verTotal = signal(false);
+
+  protected readonly privacidadAbierta = signal(false);
 
   constructor() {
     effect(() => {

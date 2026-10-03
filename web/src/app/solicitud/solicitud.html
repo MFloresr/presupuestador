@@ -1,0 +1,70 @@
+<div class="solicitud">
+  <div class="descarga">
+    <div>
+      <h3>Llévate el presupuesto</h3>
+      <p>Descárgalo en PDF para guardarlo o compartirlo. Se genera en tu navegador: no se envía nada.</p>
+    </div>
+    <button type="button" class="boton" (click)="descargar()" [disabled]="descargando()">
+      {{ descargando() ? 'Preparando PDF…' : 'Descargar PDF' }}
+    </button>
+  </div>
+
+  @if (estado() === 'enviado') {
+    <div class="hecho" role="status" animate.enter="entra">
+      <h3>Solicitud enviada</h3>
+      <p>
+        He recibido tu presupuesto y te responderé en cuanto pueda al email que has indicado.
+        @if (copiaAlCliente()) {
+          También te hemos mandado una copia con el PDF.
+        }
+      </p>
+      <button type="button" class="enlace" (click)="nuevo()">Enviar otra solicitud</button>
+    </div>
+  } @else {
+    <form class="formulario" (ngSubmit)="enviar()" novalidate>
+      <h3>Pídeme este presupuesto por correo</h3>
+      <p class="ayuda">Te contesto yo, con tu presupuesto y para hablar de tu proyecto.</p>
+
+      <div class="campo">
+        <label for="s-nombre">Nombre</label>
+        <input id="s-nombre" name="nombre" autocomplete="name" [ngModel]="nombre()" (ngModelChange)="nombre.set($event); limpiar('nombre')" [attr.aria-invalid]="!!erroresCampo()['nombre']" [attr.aria-describedby]="erroresCampo()['nombre'] ? 'e-nombre' : null" />
+        @if (erroresCampo()['nombre']; as m) { <p class="error" id="e-nombre">{{ m }}</p> }
+      </div>
+      <div class="campo">
+        <label for="s-email">Email</label>
+        <input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" [ngModel]="email()" (ngModelChange)="email.set($event); limpiar('email')" [attr.aria-invalid]="!!erroresCampo()['email']" [attr.aria-describedby]="erroresCampo()['email'] ? 'e-email' : null" />
+        @if (erroresCampo()['email']; as m) { <p class="error" id="e-email">{{ m }}</p> }
+      </div>
+      <div class="campo">
+        <label for="s-tel">Teléfono <span class="opcional">(opcional)</span></label>
+        <input id="s-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" [ngModel]="telefono()" (ngModelChange)="telefono.set($event); limpiar('telefono')" [attr.aria-invalid]="!!erroresCampo()['telefono']" [attr.aria-describedby]="erroresCampo()['telefono'] ? 'e-tel' : null" />
+        @if (erroresCampo()['telefono']; as m) { <p class="error" id="e-tel">{{ m }}</p> }
+      </div>
+      <div class="campo">
+        <label for="s-msg">Cuéntame tu proyecto <span class="opcional">(opcional)</span></label>
+        <textarea id="s-msg" name="mensaje" rows="3" maxlength="1000" [ngModel]="mensaje()" (ngModelChange)="mensaje.set($event)"></textarea>
+      </div>
+
+      <!-- Trampa para bots: oculta a las personas y a los lectores de pantalla -->
+      <div class="trampa" aria-hidden="true">
+        <label for="s-web">No rellenar este campo</label>
+        <input id="s-web" name="web" tabindex="-1" autocomplete="off" [ngModel]="web()" (ngModelChange)="web.set($event)" />
+      </div>
+
+      <div class="campo consentimiento">
+        <label class="casilla">
+          <input type="checkbox" name="acepto" [ngModel]="acepto()" (ngModelChange)="acepto.set($event); limpiar('acepto')" [attr.aria-invalid]="!!erroresCampo()['acepto']" [attr.aria-describedby]="erroresCampo()['acepto'] ? 'e-acepto' : null" />
+          <span>He leído la <button type="button" class="enlace" (click)="verPrivacidad.emit()">política de privacidad</button> y acepto que use mis datos para responderme.</span>
+        </label>
+        @if (erroresCampo()['acepto']; as m) { <p class="error" id="e-acepto">{{ m }}</p> }
+      </div>
+
+      @if (error(); as m) {
+        <p class="aviso" role="alert">{{ m }}</p>
+      }
+      <button type="submit" class="boton principal" [disabled]="estado() === 'enviando'">
+        {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar solicitud' }}
+      </button>
+    </form>
+  }
+</div>

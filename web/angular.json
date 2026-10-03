@@ -17,6 +17,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "allowedCommonJsDependencies": ["html2canvas", "canvg", "core-js", "raf", "rgbcolor", "svg-pathdata", "fflate"],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
