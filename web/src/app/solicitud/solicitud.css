@@ -20,7 +20,7 @@ input:focus-visible, textarea:focus-visible { border-color: var(--marcador); }
 .aviso { padding: 0.6rem 0.9rem; border: 2px solid var(--error); border-radius: 10px; }
 .casilla { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 400; }
 .casilla input { flex: 0 0 auto; width: 1.4rem; height: 1.4rem; margin-top: 0.1rem; accent-color: var(--marcador); }
-.enlace { display: inline; padding: 0; border: 0; background: none; color: var(--acento-texto); font: inherit; text-decoration: underline; cursor: pointer; }
+.enlace { display: inline; padding: 0.65rem 0; border: 0; background: none; color: var(--acento-texto); font: inherit; text-decoration: underline; cursor: pointer; }
 .trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .hecho { border-color: var(--marcador); }
 .hecho p { color: var(--tenue); }
