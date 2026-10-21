@@ -21,6 +21,8 @@ cd web && npm test             # Vitest: pipe, selector de cantidad y pantalla
 
 ## Despliegue en Vercel
 
+Dos proyectos de Vercel conectados a este repositorio, con la carpeta raíz `api` y `web`: cada `git push` a `main` los redespliega.
+
 Dos proyectos:
 
 - `presupuestador-api` (carpeta `api/`): Laravel con el runtime de PHP de la comunidad (`vercel-php`, no oficial). La función está en `serverless/index.php`, **no** en `api/`: si el directorio de la función se llama como el prefijo de las rutas (`/api`), Symfony lo toma como base de la URL y todas las rutas dan 404. Variable secreta: `APP_KEY`.
