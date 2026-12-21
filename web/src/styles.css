@@ -98,3 +98,41 @@ app-root { display: block; min-height: 100dvh; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
   .revelar { opacity: 1; transform: none; }
 }
+
+/* Globo de la guía paso a paso (Driver.js): usa los colores de la paleta activa */
+.driver-popover.guia-presupuestador {
+  background: var(--papel);
+  color: var(--tinta);
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  padding: 16px 18px;
+  max-width: min(340px, calc(100vw - 24px));
+}
+.driver-popover.guia-presupuestador .driver-popover-title { font: 700 1.1rem var(--fuente-titulos); }
+.driver-popover.guia-presupuestador .driver-popover-description { color: var(--tinta); opacity: 0.88; line-height: 1.5; }
+.driver-popover.guia-presupuestador .driver-popover-arrow-side-top { border-top-color: var(--papel); }
+.driver-popover.guia-presupuestador .driver-popover-arrow-side-bottom { border-bottom-color: var(--papel); }
+.driver-popover.guia-presupuestador .driver-popover-arrow-side-left { border-left-color: var(--papel); }
+.driver-popover.guia-presupuestador .driver-popover-arrow-side-right { border-right-color: var(--papel); }
+.driver-popover.guia-presupuestador .driver-popover-progress-text { color: var(--tenue); }
+.driver-popover.guia-presupuestador .driver-popover-footer button {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linea);
+  background: var(--papel); color: var(--tinta); text-shadow: none; font-weight: 600;
+}
+.driver-popover.guia-presupuestador .driver-popover-footer .driver-popover-next-btn {
+  background: var(--marcador); color: var(--sobre-marcador); border-color: var(--marcador);
+}
+.driver-popover.guia-presupuestador .driver-popover-close-btn { color: var(--tinta); min-width: 44px; min-height: 44px; }
+
+/* Cuadro con los pasos para instalar en iPhone/iPad */
+.ayuda-ios { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, 0.6); }
+.ayuda-ios-caja { max-width: 24rem; width: 100%; background: var(--papel); color: var(--tinta); border: 1px solid var(--linea); border-radius: 16px; padding: 1.4rem; }
+.ayuda-ios-caja h2 { margin: 0 0 0.8rem; font: 700 1.3rem var(--fuente-titulos); }
+.ayuda-ios-caja ol { padding-left: 1.2rem; line-height: 1.6; }
+.ayuda-ios-caja .boton { margin-top: 0.6rem; }
+
+/* Botones de icono de la cabecera (guía e instalar) */
+.icono { width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--tinta); cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+.icono svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icono:hover { background: var(--sombra); }
+@media (max-width: 36rem) { .icono { width: 2.5rem; height: 2.5rem; } }

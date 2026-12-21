@@ -10,6 +10,8 @@ import { NumeroAnimado } from './efectos/numero-animado';
 import { Revelar } from './efectos/revelar';
 import { EurPipe } from './eur.pipe';
 import { Explorador } from './explorador/explorador';
+import { iniciarGuia } from './guia/guia';
+import { ayudaIos, instalar, puedeInstalar } from './pwa/instalacion';
 import { Privacidad } from './privacidad/privacidad';
 import { Solicitud } from './solicitud/solicitud';
 import { Catalogo, Plantilla, Presupuesto, Seleccion } from './modelos';
@@ -89,6 +91,12 @@ export class App {
   protected readonly verTotal = signal(false);
 
   protected readonly privacidadAbierta = signal(false);
+
+  // Guía paso a paso e instalación como app
+  protected readonly puedeInstalar = puedeInstalar;
+  protected readonly ayudaIos = ayudaIos;
+  protected readonly instalar = instalar;
+  protected readonly guia = iniciarGuia;
 
   constructor() {
     effect(() => {

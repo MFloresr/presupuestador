@@ -5,6 +5,14 @@
   <div class="contenedor barra">
     <span class="marca"><i aria-hidden="true"></i>Presupuestador</span>
     <div class="herramientas">
+      <button type="button" class="icono" aria-label="Guía paso a paso de esta página" title="Guía paso a paso" data-guia="guia" (click)="guia()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 17h.01"/></svg>
+      </button>
+      @if (puedeInstalar()) {
+        <button type="button" class="icono" aria-label="Instalar el Presupuestador como app" title="Instalar la app" data-guia="instalar" (click)="instalar()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19h14"/></svg>
+        </button>
+      }
       <div class="temas" role="radiogroup" aria-label="Paleta de colores">
         @for (t of temas; track t.clave) {
           <button type="button" role="radio" class="tema" [class.activo]="tema() === t.clave" [attr.aria-checked]="tema() === t.clave" [attr.aria-label]="'Paleta ' + t.nombre" [title]="t.nombre" [style.--c]="t.color" (click)="tema.set(t.clave)"></button>
@@ -196,5 +204,20 @@
     <p><a class="enlace-pie" href="https://mfloresr-portfolio.vercel.app" rel="noopener">Ver el portfolio de Mario Flores</a> · <button type="button" class="enlace-pie boton-enlace" (click)="privacidadAbierta.set(true)">Política de privacidad</button></p>
   </div>
 </footer>
+
+@if (ayudaIos()) {
+  <div class="ayuda-ios" role="dialog" aria-modal="true" aria-labelledby="t-ios" (click)="ayudaIos.set(false)" (keydown.escape)="ayudaIos.set(false)">
+    <div class="ayuda-ios-caja" (click)="$event.stopPropagation()">
+      <h2 id="t-ios">Instala el Presupuestador en tu iPhone</h2>
+      <ol>
+        <li>Abre esta página en <strong>Safari</strong>.</li>
+        <li>Pulsa <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
+        <li>Elige <strong>«Añadir a pantalla de inicio»</strong> y confirma.</li>
+      </ol>
+      <p>Se abrirá como una app, a pantalla completa.</p>
+      <button type="button" class="boton" (click)="ayudaIos.set(false)" autofocus>Entendido</button>
+    </div>
+  </div>
+}
 
 <app-privacidad [abierto]="privacidadAbierta()" (cerrar)="privacidadAbierta.set(false)" />

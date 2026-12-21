@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Presupuestador de webs",
+  "short_name": "Presupuestador",
+  "description": "Calcula al momento el precio de tu página web: elige tipo, páginas, idiomas y extras.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b1a",
+  "theme_color": "#080b1a",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
