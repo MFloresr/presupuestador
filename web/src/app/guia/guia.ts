@@ -17,7 +17,7 @@ const PASOS: Paso[] = [
   { el: '#ajustes .titulo-seccion', titulo: 'Paso 3 · Ajústala a tu medida', texto: 'Añade páginas, idiomas o extras (tienda, reservas, blog…) y elige un plan de mantenimiento si quieres que nos ocupemos de ella.', lado: 'bottom' },
   { el: '#presupuesto .titulo-seccion', titulo: 'Paso 4 · Tu presupuesto', texto: 'El desglose con IVA, que se actualiza con cada cambio. Es orientativo: el definitivo se confirma tras hablar de tu proyecto.', lado: 'bottom' },
   { el: 'app-solicitud h3', titulo: 'Pídeme este presupuesto', texto: 'Déjame tu correo y te envío este presupuesto, o descárgalo en PDF para guardarlo.', lado: 'bottom' },
-  { el: '[data-guia="instalar"]', titulo: 'Instálala como app', texto: 'Ábrela desde la pantalla de inicio, a pantalla completa. Este paso solo aparece si tu dispositivo permite instalarla.', lado: 'bottom' },
+  { el: '[data-guia="instalar"]', titulo: 'Instálala como app', texto: 'Ábrela desde la pantalla de inicio, a pantalla completa. Este paso desaparece cuando ya la has instalado.', lado: 'bottom' },
   { el: '.temas', titulo: 'Elige tus colores', texto: 'Tres paletas: Cobalto, Carbón y Papel (clara). Se recuerda tu elección.', lado: 'bottom' },
 ];
 

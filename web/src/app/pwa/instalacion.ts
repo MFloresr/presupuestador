@@ -2,7 +2,8 @@ import { computed, signal } from '@angular/core';
 
 /**
  * Instalación del Presupuestador como aplicación. Chrome, Edge y Android avisan con «beforeinstallprompt»
- * (se guarda para lanzarlo desde nuestro botón); iPhone y iPad no lo tienen y allí se enseñan los pasos.
+ * (se guarda para lanzarlo desde nuestro botón). Si el navegador no avisa (iPhone, iPad, Chrome a veces, o dentro de otra app)
+ * el botón sigue a la vista y enseña los pasos según el dispositivo.
  */
 interface EventoInstalacion extends Event {
   prompt: () => Promise<void>;
@@ -11,11 +12,12 @@ interface EventoInstalacion extends Event {
 
 const evento = signal<EventoInstalacion | null>(null);
 const instalada = signal(false);
-const esIos = signal(false);
+export const esIos = signal(false);
+export const esAndroid = signal(false);
 /** Enseñar el cuadro con los pasos para iPhone/iPad. */
 export const ayudaIos = signal(false);
-/** ¿Hay algo que ofrecer en el botón «Instalar»? */
-export const puedeInstalar = computed(() => !instalada() && (evento() !== null || esIos()));
+/** El botón está siempre a la vista, salvo que la app ya esté instalada. */
+export const puedeInstalar = computed(() => !instalada());
 
 let vigilando = false;
 
@@ -25,6 +27,7 @@ export function vigilarInstalacion(): void {
   vigilando = true;
   instalada.set(matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
   esIos.set(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  esAndroid.set(/android/i.test(navigator.userAgent));
   addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault(); // sin la barrita del navegador: la decisión es de la persona, en nuestro botón
     evento.set(e as EventoInstalacion);
@@ -35,11 +38,11 @@ export function vigilarInstalacion(): void {
   });
 }
 
-/** Lanza el cuadro de instalación del navegador o, en iPhone/iPad, explica cómo hacerlo. */
+/** Lanza el cuadro de instalación del navegador o explica cómo hacerlo en este dispositivo. */
 export async function instalar(): Promise<void> {
   const e = evento();
   if (!e) {
-    if (esIos()) ayudaIos.set(true);
+    ayudaIos.set(true);
     return;
   }
   evento.set(null); // el aviso solo se puede usar una vez
