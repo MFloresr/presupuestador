@@ -208,12 +208,25 @@
 @if (ayudaIos()) {
   <div class="ayuda-ios" role="dialog" aria-modal="true" aria-labelledby="t-ios" (click)="ayudaIos.set(false)" (keydown.escape)="ayudaIos.set(false)">
     <div class="ayuda-ios-caja" (click)="$event.stopPropagation()">
-      <h2 id="t-ios">Instala el Presupuestador en tu iPhone</h2>
-      <ol>
-        <li>Abre esta página en <strong>Safari</strong>.</li>
-        <li>Pulsa <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
-        <li>Elige <strong>«Añadir a pantalla de inicio»</strong> y confirma.</li>
-      </ol>
+      <h2 id="t-ios">Instala el Presupuestador como app</h2>
+      @if (esIos()) {
+        <ol>
+          <li>Abre esta página en <strong>Safari</strong>.</li>
+          <li>Pulsa <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
+          <li>Elige <strong>«Añadir a pantalla de inicio»</strong> y confirma.</li>
+        </ol>
+      } @else if (esAndroid()) {
+        <ol>
+          <li>Abre esta página en <strong>Chrome</strong> (no desde dentro de WhatsApp, Instagram u otra app).</li>
+          <li>Pulsa el menú <strong>⋮</strong> de arriba a la derecha.</li>
+          <li>Elige <strong>«Instalar aplicación»</strong> o <strong>«Añadir a la pantalla de inicio»</strong>.</li>
+        </ol>
+      } @else {
+        <ol>
+          <li>Usa <strong>Chrome</strong> o <strong>Edge</strong>.</li>
+          <li>Pulsa el icono de instalar que sale a la derecha de la barra de direcciones, o el menú <strong>⋮</strong> y <strong>«Instalar…»</strong>.</li>
+        </ol>
+      }
       <p>Se abrirá como una app, a pantalla completa.</p>
       <button type="button" class="boton" (click)="ayudaIos.set(false)" autofocus>Entendido</button>
     </div>
